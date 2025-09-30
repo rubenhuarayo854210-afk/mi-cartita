@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Juan Diego 💖</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(180deg,#7ec8e3,#b3e5fc);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    margin:0;
+    overflow:hidden;
+  }
+  .front-card, .carta {
+    background:white;
+    width:360px;
+    border-radius:18px;
+    padding:28px 20px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.2);
+    text-align:center;
+  }
+  .front-card {
+    cursor:pointer;
+  }
+  .front-card h2 {
+    margin:0;
+    font-size:1.6rem;
+    color:#ff4081;
+  }
+  .carta {
+    display:none;
+    animation: popIn .25s ease;
+  }
+  @keyframes popIn { from{ transform: scale(.9); opacity:0 } to{ transform: scale(1); opacity:1 } }
+  .mensaje { font-size:1rem; color:#333; text-align:left; line-height:1.4; margin-top:12px; }
+  .mensaje p { margin-bottom:18px; } /* ← más espacio entre párrafos */
+  .ramo { 
+    font-size:2rem; 
+    line-height:1.2; 
+    text-align:center; 
+    margin:30px 0 20px 0; /* ← más espacio arriba del ramo */
+    transition: transform .2s; 
+  }
+  .envoltorio {
+    font-size:2rem;
+    color:#ff80ab;
+    margin-top:-10px;
+  }
+  .moño {
+    font-size:1.8rem;
+    color:#d81b60;
+    margin-top:-6px;
+  }
+  .firma { margin-top:18px; font-weight:700; color:#ff4081; }
+  .btn-teamo {
+    margin-top:12px;
+    background:#ff4081;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+  }
+  /* lluvia */
+  .falling {
+    position:fixed;
+    top:-60px;
+    font-size:1.9rem;
+    pointer-events:none;
+    animation: caer linear forwards;
+  }
+  @keyframes caer {
+    0% { transform: translateY(-80px) rotate(0deg); opacity:1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+  <!-- FRONT -->
+  <div class="front-card" id="frontCard">
+    <h2>Ábreme ❤️</h2>
+    <p>Una cartita especial para Juan Diego</p>
+  </div>
+
+  <!-- CARTA -->
+  <div class="carta" id="carta">
+    <h2>Para ti, mi niño lindo 💖</h2>
+    <div class="mensaje">
+      <p><strong>MI NIÑO LINDOOO!!!!</strong> felizzzz diaaaa sisisisisii aunk no nos podamos ver quiero que sepassss que te amoooooo mushooooo mushoooo que en otra ocasionnnn te regalareeeee sientosssss de carritosssss sisisisisisi, cada diaaaaa que pasa te amooooo massssss y massssss mi amol hermosooooooo hoy 30 de septiembre quieroooo que recuerdes y siempre tengas presente lo mucho que te extraño y amo.</p>
+      
+      <p>Todos los días cuando hablamos me ases tan feliz se que a ves es tenemos problemitas pero siempre lo arreglamos polkeee nos amamos mushoooooo yoyoyoyo me siento un poko triste polke no voya poder estar hoy contigooo me solooo imaginameee juntooo a tiii komooo yo te imagino a tii te amo mucho mi amol bonito!!! 💞💕💞🌟💖</p>
+
+      <div class="ramo" id="ramo">
+        ❤️ 🚙 ❤️ 🚙 ❤️ 🚙 ❤️<br>
+        🚙 ❤️ 🚙 ❤️ 🚙 ❤️ 🚙<br>
+        ❤️ 🚙 ❤️ 🚙 ❤️ 🚙 ❤️<br>
+        🚙 ❤️ 🚙 ❤️ 🚙 ❤️ 🚙<br>
+        &nbsp;&nbsp;&nbsp;❤️ 🚙 ❤️<br>
+      </div>
+      <div class="envoltorio">🔻🔻🔻</div>
+      <div class="moño">🎀</div>
+
+      <div class="firma">De Gloria para Juan Diego ❤️</div>
+      <button class="btn-teamo" id="teamoBtn">Te amo mucho 💖</button>
+    </div>
+  </div>
+
+<script>
+  const frontCard = document.getElementById('frontCard');
+  const carta = document.getElementById('carta');
+  const ramo = document.getElementById('ramo');
+  const teamoBtn = document.getElementById('teamoBtn');
+
+  // al presionar Ábreme
+  frontCard.addEventListener('click', () => {
+    frontCard.style.display = 'none';   // ocultamos la portada
+    carta.style.display = 'block';      // mostramos la carta
+    setInterval(crearFalling, 600);     // empezamos la lluvia
+  });
+
+  // botón te amo mueve el ramo
+  teamoBtn.addEventListener('click', () => {
+    ramo.style.transform = "rotate(5deg)";
+    setTimeout(()=> ramo.style.transform = "rotate(-5deg)", 150);
+    setTimeout(()=> ramo.style.transform = "rotate(0)", 300);
+  });
+
+  // lluvia
+  const simbolos = ["❤️","💖","💕","🚙","🚗","🏎️"];
+  function crearFalling(){
+    const el = document.createElement('div');
+    el.className = 'falling';
+    el.textContent = simbolos[Math.floor(Math.random()*simbolos.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (Math.random()*16+20) + 'px';
+    el.style.animationDuration = (Math.random()*2+3) + 's';
+    document.body.appendChild(el);
+    setTimeout(()=> el.remove(), 5000);
+  }
+</script>
+</body>
+</html>
